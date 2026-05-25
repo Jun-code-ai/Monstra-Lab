@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "collections": "Collections",
+    "lookbook": "Lookbook",
+    "campaigns": "Campaigns",
+    "stores": "Stores",
+    "events": "Events",
+    "contact": "Contact"
+  },
+  "home": {
+    "hero": {
+      "cta": "Explore The Lab"
+    },
+    "brandStatement": {
+      "title": "Unleash The Monster",
+      "body": "Monstra Lab is more than a brand — it is a movement. Born from the intersection of raw street energy and atelier craftsmanship, we design for those who refuse to blend in. Every stitch, every silhouette, every detail is engineered to challenge convention and redefine what fashion can be."
+    },
+    "collections": {
+      "title": "Latest Collections",
+      "cta": "View All"
+    },
+    "lookbook": {
+      "title": "The Lookbook",
+      "cta": "Browse Lookbook"
+    },
+    "campaign": {
+      "title": "The Moment You Stop Holding Back",
+      "body": "A study in contrast. Light against shadow. Structure against chaos. Our latest campaign explores the duality of the modern self through stark visuals and avant-garde silhouettes."
+    },
+    "marquee": {
+      "text": "Bold · Experimental · Rebellious · Creative · Unconventional"
+    },
+    "cta": {
+      "title": "Unleash The Monster",
+      "button": "Explore Collections"
+    }
+  },
+  "about": {
+    "title": "About Monstra Lab",
+    "subtitle": "The story behind the monster",
+    "story": "Monstra Lab was founded on a singular belief: fashion should provoke. Born in the underground and refined through relentless experimentation, our brand draws inspiration from raw urban energy, avant-garde architecture, and the rebellious spirit of counterculture movements. Every collection is a statement — a challenge to the ordinary, an embrace of the extraordinary.",
+    "philosophy": {
+      "title": "Our Philosophy",
+      "items": [
+        {
+          "title": "Craft Without Compromise",
+          "body": "Every piece is meticulously constructed using premium materials and precision tailoring. We reject fast fashion in favor of enduring design."
+        },
+        {
+          "title": "Dark Elegance",
+          "body": "Our aesthetic is rooted in the interplay of shadow and structure. Monochromatic palettes, sharp lines, and unexpected textures define our visual language."
+        },
+        {
+          "title": "Rebel Spirit",
+          "body": "We design for the misfits, the dreamers, and the rule-breakers. Monstra Lab is a uniform for those who dare to be different."
+        }
+      ]
+    }
+  },
+  "collections": {
+    "title": "Collections",
+    "subtitle": "Explore our latest drops",
+    "filter": {
+      "all": "All",
+      "shirts": "Shirts",
+      "hoodies": "Hoodies",
+      "accessories": "Accessories"
+    }
+  },
+  "product": {
+    "addToCart": "Add to Cart",
+    "size": "Size",
+    "description": "Description",
+    "details": "Details"
+  },
+  "lookbook": {
+    "title": "Lookbook",
+    "subtitle": "Visual stories from the lab",
+    "quote1": "The Moment You Stop Holding Back",
+    "quote2": "Fear Is Part Of It",
+    "quote3": "You Don't Need Approval",
+    "quote4": "Create Your Own Moment"
+  },
+  "campaigns": {
+    "title": "Campaigns",
+    "subtitle": "Editorial narratives",
+    "campaign1": {
+      "name": "UNLEASH MODE",
+      "tagline": "The switch you turn on",
+      "description": "Before: invisible. After: unstoppable. Not a transformation — a revelation of what was always there."
+    },
+    "campaign2": {
+      "name": "DARK REFLECTION",
+      "tagline": "A study in contrast",
+      "description": "Light against shadow. Structure against chaos. Exploring the duality of the modern self."
+    },
+    "campaign3": {
+      "name": "THE MOMENT",
+      "tagline": "When you choose courage",
+      "description": "That split second between hesitation and action. That's where Monstra Lab lives."
+    },
+    "behindDesign": {
+      "title": "Behind The Design",
+      "body": "Every collection begins in the lab — sketching, sampling, destroying, rebuilding. This is where the monster takes shape."
+    }
+  },
+  "stores": {
+    "title": "Stores",
+    "subtitle": "Find Monstra Lab near you",
+    "info": "Tokyo · London · New York · Paris · Berlin",
+    "locations": [
+      {
+        "name": "Monstra Lab Tokyo",
+        "address": "Shibuya, Tokyo, Japan",
+        "hours": "11:00 — 20:00 Daily"
+      },
+      {
+        "name": "Monstra Lab London",
+        "address": "Soho, London, UK",
+        "hours": "10:00 — 19:00 Daily"
+      },
+      {
+        "name": "Monstra Lab New York",
+        "address": "SoHo, New York, USA",
+        "hours": "11:00 — 20:00 Daily"
+      },
+      {
+        "name": "Monstra Lab Paris",
+        "address": "Le Marais, Paris, France",
+        "hours": "10:00 — 19:00 Daily"
+      },
+      {
+        "name": "Monstra Lab Berlin",
+        "address": "Mitte, Berlin, Germany",
+        "hours": "11:00 — 20:00 Daily"
+      }
+    ],
+    "architecture": {
+      "title": "The Space",
+      "body": "Our stores are an extension of the lab — raw, experimental, immersive. Concrete, steel, glass, and red accents create an environment that feels both industrial and futuristic. Every location is designed to be more than a store — it is a Monstra Lab experience.",
+      "caption": "The Lab Aesthetic — Raw. Industrial. Immersive."
+    }
+  },
+  "events": {
+    "title": "Events",
+    "subtitle": "Pop-ups, drops, and experiences"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "We'd love to hear from you",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "info": "For general inquiries, collaborations, or press. We aim to respond within 48 hours."
+  },
+  "footer": {
+    "rights": "© 2026 Monstra Lab. All rights reserved.",
+    "tagline": "Engineered in the lab. Worn on the streets."
+  },
+  "lang": {
+    "switch": "JP"
+  }
+}
