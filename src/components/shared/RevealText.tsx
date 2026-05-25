@@ -27,7 +27,8 @@ export default function RevealText({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-10%" });
 
-  const words = children.split(" ");
+  const hasCJK = /[一-鿿぀-ゟ゠-ヿ]/.test(children);
+  const words = hasCJK ? children.split("") : children.split(" ");
 
   const containerVariants = {
     hidden: {},

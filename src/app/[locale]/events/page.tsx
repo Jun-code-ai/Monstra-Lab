@@ -2,13 +2,11 @@
 
 import { motion } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { assets } from "@/lib/assetPaths";
 
 export default function EventsPage() {
   const t = useTranslations();
   const locale = useLocale();
-  useSmoothScroll();
 
   const eventImages = assets.events.slice(0, 8);
 

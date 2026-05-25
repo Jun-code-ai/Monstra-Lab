@@ -3,16 +3,33 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+import { BRAND } from "@/lib/constants";
 
 export default function ContactPage() {
   const t = useTranslations();
   const locale = useLocale();
-  useSmoothScroll();
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value.trim();
+    const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value.trim();
+    const newErrors: typeof errors = {};
+
+    if (!name) newErrors.name = locale === "en" ? "Name is required" : "名前を入力してください";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      newErrors.email = locale === "en" ? "Valid email required" : "有効なメールアドレスを入力してください";
+    if (!message) newErrors.message = locale === "en" ? "Message is required" : "メッセージを入力してください";
+
+    if (Object.keys(newErrors).length) {
+      setErrors(newErrors);
+      return;
+    }
+
+    setErrors({});
     setSubmitted(true);
   };
 
@@ -73,39 +90,63 @@ export default function ContactPage() {
                   </p>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                   <div>
-                    <label className="block text-xs tracking-[0.2em] text-white/50 uppercase mb-2">
+                    <label htmlFor="contact-name" className="block text-xs tracking-[0.2em] text-white/50 uppercase mb-2">
                       {t("contact.name")}
                     </label>
                     <input
+                      id="contact-name"
+                      name="name"
                       type="text"
                       required
+                      aria-required="true"
+                      aria-label={t("contact.name")}
+                      aria-describedby={errors.name ? "name-error" : undefined}
                       className="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-brand-red outline-none transition-colors"
                       placeholder={locale === "en" ? "Your name" : "お名前"}
                     />
+                    {errors.name && (
+                      <p id="name-error" className="text-brand-red-light text-xs mt-1" role="alert">{errors.name}</p>
+                    )}
                   </div>
                   <div>
-                    <label className="block text-xs tracking-[0.2em] text-white/50 uppercase mb-2">
+                    <label htmlFor="contact-email" className="block text-xs tracking-[0.2em] text-white/50 uppercase mb-2">
                       {t("contact.email")}
                     </label>
                     <input
+                      id="contact-email"
+                      name="email"
                       type="email"
                       required
+                      aria-required="true"
+                      aria-label={t("contact.email")}
+                      aria-describedby={errors.email ? "email-error" : undefined}
                       className="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-brand-red outline-none transition-colors"
                       placeholder="email@example.com"
                     />
+                    {errors.email && (
+                      <p id="email-error" className="text-brand-red-light text-xs mt-1" role="alert">{errors.email}</p>
+                    )}
                   </div>
                   <div>
-                    <label className="block text-xs tracking-[0.2em] text-white/50 uppercase mb-2">
+                    <label htmlFor="contact-message" className="block text-xs tracking-[0.2em] text-white/50 uppercase mb-2">
                       {t("contact.message")}
                     </label>
                     <textarea
+                      id="contact-message"
+                      name="message"
                       required
+                      aria-required="true"
+                      aria-label={t("contact.message")}
+                      aria-describedby={errors.message ? "message-error" : undefined}
                       rows={5}
                       className="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-white/20 focus:border-brand-red outline-none transition-colors resize-none"
                       placeholder={locale === "en" ? "Your message" : "メッセージ"}
                     />
+                    {errors.message && (
+                      <p id="message-error" className="text-brand-red-light text-xs mt-1" role="alert">{errors.message}</p>
+                    )}
                   </div>
                   <motion.button
                     type="submit"
@@ -144,9 +185,9 @@ export default function ContactPage() {
                   {locale === "en" ? "Follow" : "フォロー"}
                 </h3>
                 <div className="flex gap-6">
-                  <a href="#" className="text-white/60 hover:text-white text-sm transition-colors">Instagram</a>
-                  <a href="#" className="text-white/60 hover:text-white text-sm transition-colors">TikTok</a>
-                  <a href="#" className="text-white/60 hover:text-white text-sm transition-colors">X</a>
+                  <a href={BRAND.socials.instagram} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white text-sm transition-colors">Instagram</a>
+                  <a href={BRAND.socials.tiktok} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white text-sm transition-colors">TikTok</a>
+                  <a href={`mailto:${locale === "en" ? "hello" : "hello"}@monstralab.com`} className="text-white/60 hover:text-white text-sm transition-colors">Email</a>
                 </div>
               </div>
 

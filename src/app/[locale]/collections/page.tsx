@@ -4,13 +4,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { PRODUCTS } from "@/lib/constants";
 
 const FILTERS = ["all", "shirts", "hoodies", "accessories"] as const;
 
 export default function CollectionsPage() {
-  useSmoothScroll();
   const t = useTranslations();
   const locale = useLocale();
   const [activeFilter, setActiveFilter] = useState<string>("all");

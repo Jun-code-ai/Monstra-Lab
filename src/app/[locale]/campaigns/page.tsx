@@ -4,7 +4,6 @@ import { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { assets } from "@/lib/assetPaths";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 // ─── Video Player (auto-play on viewport intersection) ──────────────────────
 
@@ -389,7 +388,6 @@ function BehindTheDesign() {
 
 export default function CampaignsPage() {
   const t = useTranslations();
-  useSmoothScroll();
 
   const campaigns: CampaignData[] = [
     {

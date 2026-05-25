@@ -5,11 +5,9 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
 import { useParams } from "next/navigation";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { PRODUCTS } from "@/lib/constants";
 
 export default function ProductDetailPage() {
-  useSmoothScroll();
   const t = useTranslations();
   const locale = useLocale();
   const params = useParams();

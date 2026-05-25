@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { assets } from "@/lib/assetPaths";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 // ─── Hero ────────────────────────────────────────────────────────────────────
 
@@ -398,7 +397,6 @@ function ArchitectureSection() {
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function StoresPage() {
-  useSmoothScroll();
 
   return (
     <main className="bg-[#0A0A0A]">

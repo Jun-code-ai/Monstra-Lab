@@ -2,11 +2,30 @@
 
 import { useEffect, useState, useCallback } from "react";
 
+const INTERACTIVE_SELECTOR =
+  'a, button, [data-cursor-hover], input, textarea, [role="button"], select, label';
+
 export default function CustomCursor() {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [isMobile, setIsMobile] = useState(true);
+  const [enabled, setEnabled] = useState(true);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const isMobile = window.innerWidth < 768;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (isMobile || prefersReduced) {
+      setEnabled(false);
+      return;
+    }
+
+    setEnabled(true);
+  }, []);
 
   const onMouseMove = useCallback(
     (e: MouseEvent) => {
@@ -17,32 +36,38 @@ export default function CustomCursor() {
   );
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-    if (window.innerWidth < 768) return;
+    if (!enabled) return;
+
+    const handleMouseOver = (e: Event) => {
+      const target = e.target as Element;
+      if (target.closest(INTERACTIVE_SELECTOR)) {
+        setHovering(true);
+      }
+    };
+
+    const handleMouseOut = (e: Event) => {
+      const target = e.target as Element;
+      const relatedTarget = (e as MouseEvent).relatedTarget as Element | null;
+      if (
+        target.closest(INTERACTIVE_SELECTOR) &&
+        !relatedTarget?.closest(INTERACTIVE_SELECTOR)
+      ) {
+        setHovering(false);
+      }
+    };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
-
-    const handleMouseEnter = () => setHovering(true);
-    const handleMouseLeave = () => setHovering(false);
-
-    const interactiveElements = document.querySelectorAll(
-      'a, button, [data-cursor-hover], input, textarea, [role="button"]'
-    );
-    interactiveElements.forEach((el) => {
-      el.addEventListener("mouseenter", handleMouseEnter);
-      el.addEventListener("mouseleave", handleMouseLeave);
-    });
+    document.addEventListener("mouseover", handleMouseOver, { passive: true });
+    document.addEventListener("mouseout", handleMouseOut, { passive: true });
 
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
-      interactiveElements.forEach((el) => {
-        el.removeEventListener("mouseenter", handleMouseEnter);
-        el.removeEventListener("mouseleave", handleMouseLeave);
-      });
+      document.removeEventListener("mouseover", handleMouseOver);
+      document.removeEventListener("mouseout", handleMouseOut);
     };
-  }, [onMouseMove]);
+  }, [onMouseMove, enabled]);
 
-  if (isMobile) return null;
+  if (!enabled) return null;
 
   return (
     <>

@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { assets } from "@/lib/assetPaths";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 // ─── Hero ────────────────────────────────────────────────────────────────────
 
@@ -325,7 +324,6 @@ function WatermarkSpread({
 
 export default function LookbookPage() {
   const t = useTranslations();
-  useSmoothScroll();
 
   return (
     <main className="bg-[#0A0A0A]">

@@ -2,10 +2,15 @@
 
 @theme {
   --color-brand-red: #CC0000;
+  --color-brand-red-light: #E63946;
+  --color-brand-red-dark: #660000;
   --color-brand-deepred: #8B0000;
   --color-brand-silver: #C0C0C0;
+  --color-brand-silver-dark: #9A9A9A;
   --color-brand-black: #0A0A0A;
+  --color-brand-black-warm: #0D0C0C;
   --color-brand-white: #FAFAFA;
+  --color-brand-white-off: #E8E8E8;
 
   --font-filson: "FilsonPro", sans-serif;
   --font-hijack: "HiJack", sans-serif;
@@ -47,6 +52,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 ::selection {
   background-color: #CC0000;
   color: #FAFAFA;
@@ -67,4 +82,15 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #CC0000;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.image-loading {
+  background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
 }

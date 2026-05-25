@@ -43,7 +43,7 @@ export default function MagneticButton({
     const deltaX = (e.clientX - centerX) / rect.width;
     const deltaY = (e.clientY - centerY) / rect.height;
 
-    el.style.translate = `${deltaX * 10}px ${deltaY * 10}px`;
+    el.style.translate = `${deltaX * 4}px ${deltaY * 4}px`;
   };
 
   const handleMouseLeave = () => {

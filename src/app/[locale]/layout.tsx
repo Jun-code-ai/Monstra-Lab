@@ -6,6 +6,7 @@ import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/layout/CustomCursor";
 import PageTransition from "@/components/layout/PageTransition";
+import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 
 export default async function LocaleLayout({
   children,
@@ -22,12 +23,14 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <CustomCursor />
-      <Navigation />
-      <PageTransition>
-        <main className="min-h-screen">{children}</main>
-      </PageTransition>
-      <Footer />
+      <SmoothScrollProvider>
+        <CustomCursor />
+        <Navigation />
+        <PageTransition>
+          <main className="min-h-screen">{children}</main>
+        </PageTransition>
+        <Footer />
+      </SmoothScrollProvider>
     </NextIntlClientProvider>
   );
 }

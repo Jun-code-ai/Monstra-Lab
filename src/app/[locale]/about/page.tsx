@@ -2,13 +2,11 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { useParallax } from "@/hooks/useParallax";
 import { assets } from "@/lib/assetPaths";
 import { BRAND } from "@/lib/constants";
 
 export default function AboutPage() {
-  useSmoothScroll();
   const t = useTranslations();
 
   const heroParallax = useParallax(0.3);

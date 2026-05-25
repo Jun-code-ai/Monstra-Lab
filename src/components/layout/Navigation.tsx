@@ -82,7 +82,7 @@ export default function Navigation() {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden z-50 w-8 h-8 flex flex-col items-center justify-center gap-1.5"
+            className="md:hidden z-50 w-11 h-11 flex flex-col items-center justify-center gap-1.5"
             aria-label="Menu"
           >
             <motion.span
